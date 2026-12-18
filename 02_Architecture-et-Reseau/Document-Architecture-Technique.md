@@ -346,25 +346,14 @@ Point d'entrée appelé à l'ouverture d'un serveur dans le Client Web. Si l'uti
 
 ```
 
-#### 2. Récupération de l'historique des messages (`POST /api/v1/messages/history`)
+#### 2. Récupération de l'historique des messages (`GET /api/v1/messages/{channel_id}/history/?count=50&start=0`)
 
 Permet de charger les messages d'un salon par blocs (lors du changement de salon ou du défilement vers le haut).
 
 * **Paramètres de requête (`application/json`) :**
 * `channel_id` *(int, obligatoire)* : Identifiant du salon ciblé.
-* `start` *(int | null, obligatoire)* : ID du message servant de curseur (`channel_message_id`). Si `null`, retourne les tout derniers messages envoyés. Si renseigné, retourne les messages antérieurs à cet ID.
-* `count` *(int, obligatoire)* : Nombre de messages demandés (`min: 1`, `max: 100`, valeur nominale : `50`).
-
-
-
-```json
-{
-  "channel_id": 1,
-  "start": 104,
-  "count": 50
-}
-
-```
+* `start` *(int | null, default 0)* : ID du message servant de curseur. Si `null`, retourne les tout derniers messages envoyés. Si renseigné, retourne les messages antérieurs à cet ID.
+* `count` *(int | null, default 50)* : Nombre de messages demandés (`min: 1`, `max: 100`, valeur nominale : `50`).
 
 * **Réponse (`200 OK`) :**
 
@@ -384,7 +373,7 @@ Permet de charger les messages d'un salon par blocs (lors du changement de salon
 
 ```
 
-#### 3. Envoi d'un message (`POST /api/v1/messages/send`)
+#### 3. Envoi d'un message (`POST /api/v1/messages/{channel_id}/send`)
 
 Valide que l'utilisateur possède le tag requis pour le salon, insère le message dans SQLite et déclenche un événement SSE `new_message`.
 
@@ -411,7 +400,7 @@ Valide que l'utilisateur possède le tag requis pour le salon, insère le messag
 
 ```
 
-#### 4. Modification d'un message (`POST /api/v1/messages/update`)
+#### 4. Modification d'un message (`POST /api/v1/messages/{channel_id}/update`)
 
 Met à jour le contenu d'un message uniquement si `message.user_uuid` correspond à l'`uuid` du JWT. Déclenche l'événement SSE `update_message`.
 
@@ -436,18 +425,9 @@ Met à jour le contenu d'un message uniquement si `message.user_uuid` correspond
 
 ```
 
-#### 5. Suppression d'un message (`POST /api/v1/messages/delete`)
+#### 5. Suppression d'un message (`DELETE /api/v1/messages/{channel_id}/delete/{message_id}`)
 
 Supprime un message de la base SQLite uniquement si `message.user_uuid` correspond à l'`uuid` du JWT. Déclenche l'événement SSE `delete_message`.
-
-* **Requête (`application/json`) :**
-
-```json
-{
-  "message_id": 105
-}
-
-```
 
 * **Réponse (`200 OK`) :**
 
