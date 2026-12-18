@@ -188,8 +188,8 @@ Cette carte heuristique répartit l'intégralité du périmètre fonctionnel de 
 
 ```mermaid
 flowchart LR
-    U["👤 Utilisateur"]
-    ADM["👤 Administrateur"]
+    U["Utilisateur"]
+    ADM["Administrateur"]
 
     subgraph SYS_WEB["Périmètre Client Web / Serveur Web"]
         UC_REG(["Créer un compte"])
